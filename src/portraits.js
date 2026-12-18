@@ -11,7 +11,7 @@ export const CHARACTERS = {
   kota:     { name: 'KOTA',     nameJa: 'コタ',     role: 'LANCER 2', color: '#ff8a3d' },
   gantetsu: { name: 'GANTETSU', nameJa: 'ガンテツ', role: 'LANCER 3', color: '#b7c4a0' },
   rio:      { name: 'RIO',      nameJa: 'リオ',     role: 'LANCER 4', color: '#5ee0c8' },
-  hou:      { name: 'HQ',       nameJa: 'ホウ司令', role: 'COMMAND',  color: '#ffd166' },
+  hou:      { name: 'HQ',       nameJa: 'ホウ司令', nameEn: 'CMDR. HOU', role: 'COMMAND',  color: '#ffd166' },
   mizuchi:  { name: 'MIZUCHI',  nameJa: 'ミズチ',   role: 'UNKNOWN',  color: '#ff3355', enemy: true },
   tsumuji:  { name: 'TSUMUJI',  nameJa: 'ツムジ',   role: 'KAMAITACHI 1', color: '#5fd18a', enemy: true },
   kiri:     { name: 'KIRI',     nameJa: 'キリ',     role: 'KAMAITACHI 2', color: '#ff5d73', enemy: true },

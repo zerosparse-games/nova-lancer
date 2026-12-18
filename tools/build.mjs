@@ -26,7 +26,7 @@ function writeHtml(js) {
   const safeJs = js.replace(/<\/script/gi, '<\\/script');
   const bodyWithScript = body.replace('<!-- @@SCRIPT@@ -->', () => `<script>\n${safeJs}\n</script>`);
   const full =
-    '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n' +
+    '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
     head.trim() + '\n</head>\n<body>\n' + bodyWithScript.trim() + '\n</body>\n</html>\n';
   const fragment = head.trim() + '\n' + bodyWithScript.trim() + '\n';

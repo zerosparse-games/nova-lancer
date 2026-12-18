@@ -309,53 +309,56 @@ const WING_REAR_AT = 640;   // the wingmen fly in front until here, then mostly 
 
 function script(at) {
   // ===== OCEAN =====
-  at(120, () => radio('hou', 'こちらホウ。所属不明機の編隊を捕捉した。全機、迎撃せよ！', { hold: 2.2 }));
-  at(520, () => radio('kota', 'よーし、いっくぞー！　隊長、しっかりついてくからね！'));
-  at(330, () => tip(`${K('W')}${K('A')}${K('S')}${K('D')} / 矢印キー：移動　${K('J')} / ${K('Space')}：ショット`, 6, '左下をドラッグで移動 ／ FIRE でショット'));
+  at(120, () => radio('hou', { ja: 'こちらホウ。所属不明機の編隊を捕捉した。全機、迎撃せよ！', en: 'This is Hou. We\'ve picked up a formation of unidentified craft. All units, intercept!' }, { hold: 2.2 }));
+  at(520, () => radio('kota', { ja: 'よーし、いっくぞー！　隊長、しっかりついてくからね！', en: 'Alright, here we go! I\'m right behind you, Captain!' }));
+  at(330, () => tip({
+    ja: `${K('W')}${K('A')}${K('S')}${K('D')} / 矢印キー：移動　${K('J')} / ${K('Space')}：ショット`,
+    en: `${K('W')}${K('A')}${K('S')}${K('D')} / Arrows: move　${K('J')} / ${K('Space')}: shot`,
+  }, 6, { ja: '左下をドラッグで移動 ／ FIRE でショット', en: 'Drag lower left to move / FIRE to shoot' }));
   at(WING_REAR_AT, () => setWingStance('rear', 0.5));   // after Kota's "I'll stick with you": the squadron drops back to cover the leader
   at(700, () => { vWing('dart', 5, 760, 20, { noFire: true }); });
-  at(820, () => radio('gantetsu', '前方に敵編隊。落ち着いて、一機ずつ確実に落とせ。'));
+  at(820, () => radio('gantetsu', { ja: '前方に敵編隊。落ち着いて、一機ずつ確実に落とせ。', en: 'Enemy formation ahead. Stay calm and take them down one at a time.' }));
   at(1250, () => snake('dart', 5, 720, 18, 20));
   at(1400, () => { scheduleNow('ring', 1750, { u: -8, v: 18 }); });
-  at(960, () => radio('rio', '前方にリング。通るとシールドが回復するわ。'));
-  at(1700, () => { fromBehind('dart', 6); radio('kota', '後ろから来るよ！　抜かせて撃っちゃえ！', { prio: 1 }); });
+  at(960, () => radio('rio', { ja: '前方にリング。通るとシールドが回復するわ。', en: 'Ring ahead. Fly through it to restore your shield.' }));
+  at(1700, () => { fromBehind('dart', 6); radio('kota', { ja: '後ろから来るよ！　抜かせて撃っちゃえ！', en: 'Incoming from behind! Let them pass, then blast \'em!' }, { prio: 1 }); });
   at(2150, () => crossing('dart', 5, 230, 1, 24));
-  at(2350, () => radio('gantetsu', '岩のアーチだ。くぐり抜けろ！'));
+  at(2350, () => radio('gantetsu', { ja: '岩のアーチだ。くぐり抜けろ！', en: 'Rock arch. Fly through it!' }));
   at(2500, () => { holders('raptor', 2, 170); });
-  at(2560, () => { radio('gantetsu', '敵弾はローリングではじける。傾けるキーを素早く2回だ！', { prio: 1 }); tip(`${K('Q')} / ${K('E')} を素早く2回：ローリング（敵弾をはじく）`, 7, 'ROLL ボタン：ローリング（敵弾をはじく）'); });
-  at(3000, () => { ringOf('drone', 8, 190, { r: 20 }); radio('rio', 'ショットを長押しでチャージ！　ロックオンしてまとめて吹き飛ばして！', { prio: 1 }); tip(`ショット長押し → チャージ完了で離す：ロックオン弾`, 7, 'FIRE 長押し → 離す：ロックオン弾'); });
-  at(3400, () => { holders('carrier', 1, 150, { carry: 'laser', carryIndex: 0, stay: 8, v: 24 }); snake('dart', 3, 650, -20, 26); radio('kota', 'あの輸送機、何か積んでるよ！　撃ち落として！'); });
+  at(2560, () => { radio('gantetsu', { ja: '敵弾はローリングではじける。傾けるキーを素早く2回だ！', en: 'A roll deflects enemy fire. Double-tap a bank key!' }, { prio: 1 }); tip({ ja: `${K('Q')} / ${K('E')} を素早く2回：ローリング（敵弾をはじく）`, en: `Double-tap ${K('Q')} / ${K('E')}: roll (deflects enemy fire)` }, 7, { ja: 'ROLL ボタン：ローリング（敵弾をはじく）', en: 'ROLL buttons: roll (deflects enemy fire)' }); });
+  at(3000, () => { ringOf('drone', 8, 190, { r: 20 }); radio('rio', { ja: 'ショットを長押しでチャージ！　ロックオンしてまとめて吹き飛ばして！', en: 'Hold fire to charge! Lock on and wipe them out in one go!' }, { prio: 1 }); tip({ ja: 'ショット長押し → チャージ完了で離す：ロックオン弾', en: 'Hold shot → release when charged: lock-on shot' }, 7, { ja: 'FIRE 長押し → 離す：ロックオン弾', en: 'Hold FIRE → release: lock-on shot' }); });
+  at(3400, () => { holders('carrier', 1, 150, { carry: 'laser', carryIndex: 0, stay: 8, v: 24 }); snake('dart', 3, 650, -20, 26); radio('kota', { ja: 'あの輸送機、何か積んでるよ！　撃ち落として！', en: 'That transport\'s carrying something! Shoot it down!' }); });
   at(3850, () => rescueKota());
   at(4300, () => { fromBehind('interceptor', 4, { stay: 5 }); });
-  at(4500, () => { radio('gantetsu', '峡谷に入るぞ。岩壁に擦るなよ。'); tip(`${K('L')} / ${K('Shift')}：ブースト　${K('I')} / ${K('V')}：ブレーキ`, 6, 'BOOST / BRAKE ボタンで加減速'); });
+  at(4500, () => { radio('gantetsu', { ja: '峡谷に入るぞ。岩壁に擦るなよ。', en: 'Entering the canyon. Don\'t scrape the walls.' }); tip({ ja: `${K('L')} / ${K('Shift')}：ブースト　${K('I')} / ${K('V')}：ブレーキ`, en: `${K('L')} / ${K('Shift')}: boost　${K('I')} / ${K('V')}: brake` }, 6, { ja: 'BOOST / BRAKE ボタンで加減速', en: 'BOOST / BRAKE buttons change speed' }); });
   at(4680, () => { gunshipFlyby(); });
 
   // ===== CANYON =====
-  at(4950, () => radio('rio', '岩柱が倒れてくる！　撃てば砕けるわ！', { prio: 1 }));
+  at(4950, () => radio('rio', { ja: '岩柱が倒れてくる！　撃てば砕けるわ！', en: 'Rock pillars are falling! Shoot them to break them apart!' }, { prio: 1 }));
   at(5250, () => divers('dart', 4));
   at(5500, () => { turret(5850, -34); turret(5930, 30); turret(6010, -12); });
   at(5900, () => { holders('raptor', 1, 160, { v: 22 }); snake('dart', 4, 700, 10, 22, { au: 18 }); });
-  at(6150, () => { radio('rio', '中間地点を通過。いい調子よ、隊長。'); });
-  at(6300, () => { turret(6720, -26, { onGround: false, v: 33 }); turret(6720, 26, { onGround: false, v: 33 }); radio('gantetsu', '橋の上に砲台だ。下をくぐるか、先に潰せ！'); });
+  at(6150, () => { radio('rio', { ja: '中間地点を通過。いい調子よ、隊長。', en: 'Halfway point cleared. You\'re doing great, Captain.' }); });
+  at(6300, () => { turret(6720, -26, { onGround: false, v: 33 }); turret(6720, 26, { onGround: false, v: 33 }); radio('gantetsu', { ja: '橋の上に砲台だ。下をくぐるか、先に潰せ！', en: 'Turrets on the bridge. Fly under it, or take them out first!' }); });
   at(6700, () => { ringOf('drone', 10, 200, { r: 22, v: 30 }); });
-  at(7050, () => { for (let i = 0; i < 8; i++) mine(7450 + i * 45, rand(-30, 30), rand(10, 40)); kotaOr('機雷だ！　近づくと爆発するよ！', 'rio', '機雷よ！　近づくと爆発するわ！'); });
-  at(7300, () => { fromBehind('interceptor', 5); kotaOr('また後ろ！　しつこいなぁ、もう！', 'gantetsu', 'また後ろだ。抜かせてから撃て。', { prio: 1 }); });
+  at(7050, () => { for (let i = 0; i < 8; i++) mine(7450 + i * 45, rand(-30, 30), rand(10, 40)); kotaOr({ ja: '機雷だ！　近づくと爆発するよ！', en: 'Mines! They blow up if you get close!' }, 'rio', { ja: '機雷よ！　近づくと爆発するわ！', en: 'Mines! They detonate if you get too close!' }); });
+  at(7300, () => { fromBehind('interceptor', 5); kotaOr({ ja: 'また後ろ！　しつこいなぁ、もう！', en: 'Behind us again! Give it a rest already!' }, 'gantetsu', { ja: 'また後ろだ。抜かせてから撃て。', en: 'Behind us again. Let them pass, then fire.' }, { prio: 1 }); });
   at(7700, () => { holders('raptor', 2, 170, { v: 30 }); crossing('drone', 6, 240, -1, 20); });
 
   // ===== FORTRESS =====
-  at(7900, () => radio('hou', '前方に敵の前線基地を確認。防衛網を突破せよ！', { hold: 2 }));
+  at(7900, () => radio('hou', { ja: '前方に敵の前線基地を確認。防衛網を突破せよ！', en: 'Enemy forward base confirmed ahead. Break through their defenses!' }, { hold: 2 }));
   at(8150, () => { turret(8600, -60, { type: 'aagun' }); turret(8700, 60, { type: 'aagun' }); turret(8850, -58, { type: 'aagun' }); });
   at(8300, () => { divers('interceptor', 4); });
-  at(8650, () => { radio('gantetsu', 'エネルギーゲートだ！　両脇の発生装置を撃て！', { prio: 1 }); });
+  at(8650, () => { radio('gantetsu', { ja: 'エネルギーゲートだ！　両脇の発生装置を撃て！', en: 'Energy gate! Shoot the generators on both sides!' }, { prio: 1 }); });
   at(8900, () => { vWing('dart', 7, 700, 24, { speed: 34 }); });
   at(9250, () => { turret(9600, -40); turret(9660, 40); turret(9760, 0); turret(9850, -20, { type: 'aagun' }); });
   at(9500, () => { crossing('dart', 6, 220, -1, 30); });
   at(9800, () => { fromBehind('interceptor', 6); holders('raptor', 2, 190, { v: 34 }); });
   at(10150, () => { ringOf('drone', 10, 200, { r: 24, v: 28 }); });
-  at(10350, () => radio('gantetsu', '基地を抜けるぞ！　全機、上昇して海へ出ろ！'));
+  at(10350, () => radio('gantetsu', { ja: '基地を抜けるぞ！　全機、上昇して海へ出ろ！', en: 'We\'re clearing the base! All units, climb and head out to sea!' }));
 
   // ===== BOSS =====
-  at(10550, () => { radio('hou', '待て……海中から巨大な反応！　警戒しろ！', { prio: 2, hold: 1.4 }); warning(true); AudioSys.stopMusic(1.2); G.warnLoop = AudioSys.loop('siren'); });
+  at(10550, () => { radio('hou', { ja: '待て……海中から巨大な反応！　警戒しろ！', en: 'Wait... A massive signal from under the sea! Stay alert!' }, { prio: 2, hold: 1.4 }); warning(true); AudioSys.stopMusic(1.2); G.warnLoop = AudioSys.loop('siren'); });
   at(10720, () => { G.run.checkpoint = 10700; });
   at(10760, () => { warning(false); if (G.warnLoop) { G.warnLoop.stop(0.5); G.warnLoop = null; } emit('bossStart'); });
 
@@ -363,7 +366,7 @@ function script(at) {
   scheduleProp('ring', 1150, { u: 0, v: 22 });
   scheduleProp('arch', 2650, { u: 0 });
   scheduleProp('ring', 2650, { u: 0, v: 14 });
-  scheduleProp('fragment', 2650, { u: 0, v: 53 });   // 槍のかけら①: over the arch instead of through it
+  scheduleProp('fragment', 2650, { u: 0, v: 53 });   // spear fragment 1: over the arch instead of through it
   scheduleProp('stack', 2960, { u: -28, scale: 1 });
   scheduleProp('stack', 3080, { u: 32, scale: 1.1 });
   scheduleProp('stack', 3230, { u: 2, scale: 0.9 });
@@ -395,8 +398,8 @@ function scheduleNow(type, s, o) { spawnProp(type, s, o); }
 // Gunship crossing overhead, carrying a bomb
 function gunshipFlyby() {
   spawnEnemy('gunship', 'flyby', { s: D() + 900, dist: 260, enter: 4, close: 3, u0: 80, su: -8, v: 40, life: 20 }, { carry: 'bomb' });
-  radio('gantetsu', '大型艦だ！　砲撃に注意しつつ集中攻撃しろ！', { prio: 1 });
-  tip(`大型艦には ${K('K')} / ${K('B')} のスマートボムが有効`, 5, '大型艦には BOMB が有効');
+  radio('gantetsu', { ja: '大型艦だ！　砲撃に注意しつつ集中攻撃しろ！', en: 'Battleship! Watch its guns and concentrate your fire!' }, { prio: 1 });
+  tip({ ja: `大型艦には ${K('K')} / ${K('B')} のスマートボムが有効`, en: `Smart bombs (${K('K')} / ${K('B')}) work well on battleships` }, 5, { ja: '大型艦には BOMB が有効', en: 'BOMB works well on battleships' });
 }
 
 // Wingman rescue event
@@ -404,7 +407,7 @@ function rescueKota() {
   const kota = WING.byId.kota;
   if (!kota || kota.gone) return;
   kota.mode = 'chased'; kota.modeT = 0;
-  radio('kota', 'うわっ！　後ろに付かれた！　隊長、助けてー！', { prio: 2 });
+  radio('kota', { ja: 'うわっ！　後ろに付かれた！　隊長、助けてー！', en: 'Whoa! Something\'s on my tail! Captain, help!' }, { prio: 2 });
   const anchor = kota;
   const marker = addMarker(kota.pos, 'KOTA', '#ffb070');
   let resolved = false;
@@ -415,7 +418,7 @@ function rescueKota() {
     kota.mode = 'formation'; kota.modeT = 0; kota.barrelRoll();
     holdOut(kota, 5);
     if (group.byPlayer > 0) { G.run.savedKota = true; emit('bonus', 3000, kota.pos.clone(), 'RESCUE +3000'); }
-    radio('kota', '助かったぁ！　隊長、恩に着るよ！', { prio: 1 });
+    radio('kota', { ja: '助かったぁ！　隊長、恩に着るよ！', en: 'Phew, that was close! I owe you one, Captain!' }, { prio: 1 });
   });
   for (let i = 0; i < 3; i++) {
     spawnEnemy('dart', 'chase', { anchor, back: 20 + i * 9, ou: (i - 1) * 7, ov: (i - 1) * 3, ph: i, s: kota.s - 40, u: kota.u, v: kota.v }, { group, noFire: true });
@@ -426,22 +429,22 @@ function rescueKota() {
     marker.active = false;
     kota.mode = 'retreat'; kota.modeT = 0; kota.damaged = true;
     G.run.kotaLost = true;
-    radio('kota', 'くっ……被弾した！　ごめん、いったん離脱する！', { prio: 1 });
+    radio('kota', { ja: 'くっ……被弾した！　ごめん、いったん離脱する！', en: 'Agh... I\'m hit! Sorry, I have to pull out for now!' }, { prio: 1 });
   });
 }
 
 // ------------------------------------------------------------ Boss radio
 let firstCharge = true;   // the beam warning is given once per session
 function onBossPhase(p) {
-  if (p === 1) { radio('rio', 'まずは背中の砲台を叩いて！', { prio: 1 }); }
-  if (p === 2) { radio('rio', '砲台は全滅！　口が開いた瞬間、中のコアを狙って！', { prio: 2 }); }
-  if (p === 3) { radio('mizuchi', '……ハイジョ……ハイジョ、スル……', { prio: 2, hold: 1.2 }); kotaOr('お、怒ってる！？　みんな気をつけて！', 'rio', '動きが変わった……！　みんな気をつけて！'); }
+  if (p === 1) { radio('rio', { ja: 'まずは背中の砲台を叩いて！', en: 'Hit the turrets on its back first!' }, { prio: 1 }); }
+  if (p === 2) { radio('rio', { ja: '砲台は全滅！　口が開いた瞬間、中のコアを狙って！', en: 'All turrets down! When its mouth opens, aim for the core inside!' }, { prio: 2 }); }
+  if (p === 3) { radio('mizuchi', { ja: '……ハイジョ……ハイジョ、スル……', en: '...ELIMINATE... ELIMINATE...' }, { prio: 2, hold: 1.2 }); kotaOr({ ja: 'お、怒ってる！？　みんな気をつけて！', en: 'I-is it angry!? Everyone, be careful!' }, 'rio', { ja: '動きが変わった……！　みんな気をつけて！', en: 'Its movements changed...! Everyone, be careful!' }); }
 }
-function onBossCharge() { if (firstCharge) { firstCharge = false; radio('gantetsu', 'ビームが来るぞ！　射線から外れろ！', { prio: 2, hold: 1 }); } }
-function onBossDying() { radio('mizuchi', 'ガ……ガガ……キノウ、テイ……シ……', { prio: 2, hold: 0.8 }); }
+function onBossCharge() { if (firstCharge) { firstCharge = false; radio('gantetsu', { ja: 'ビームが来るぞ！　射線から外れろ！', en: 'Beam incoming! Get out of the line of fire!' }, { prio: 2, hold: 1 }); } }
+function onBossDying() { radio('mizuchi', { ja: 'ガ……ガガ……キノウ、テイ……シ……', en: 'GH... GHHK... SYSTEMS... SHUT... TING...' }, { prio: 2, hold: 0.8 }); }
 function onBossPartDown(left) {   // turrets left on the back (6 at first)
-  if (left === 5) kotaOr('ひとつ潰した！　その調子！', 'gantetsu', 'ひとつ潰した。その調子だ。');
-  if (left === 2) radio('rio', '砲台、残り2基よ！');
+  if (left === 5) kotaOr({ ja: 'ひとつ潰した！　その調子！', en: 'One down! Keep it up!' }, 'gantetsu', { ja: 'ひとつ潰した。その調子だ。', en: 'One down. Keep at it.' });
+  if (left === 2) radio('rio', { ja: '砲台、残り2基よ！', en: 'Two turrets left!' });
 }
 
 // ------------------------------------------------------------ Definition
@@ -449,9 +452,9 @@ export default {
   id: 'azure',
   no: 1,
   title: 'AZURE COAST',
-  place: '惑星アクエリア',
-  sub: '惑星アクエリア　沿岸防衛線',           // mission-start banner
-  resultSub: '惑星アクエリア 沿岸防衛線 突破',  // results panel
+  place: { ja: '惑星アクエリア', en: 'PLANET AQUELIA' },
+  sub: { ja: '惑星アクエリア　沿岸防衛線', en: 'PLANET AQUELIA · COASTAL DEFENSE LINE' },           // mission-start banner
+  resultSub: { ja: '惑星アクエリア 沿岸防衛線 突破', en: 'Planet Aquelia · Coastal defense line broken' },  // results panel
   music: 'stage1',
   bossAt: 10500,                  // a restart past here is the boss restart (no stage music, BOSS banner)
   checkpoints: [0, 6100, 10700],  // supply ring, boss approach (set by the ring and by the script)
@@ -463,11 +466,11 @@ export default {
   onSetup(d, run) { if (run.kotaLost && d > 3850) WING.byId.kota.hide(); },
   // The first machine beast: Rio recognises the sea dragon of her grandmother's tales, and HQ adopts the name.
   boss: {
-    id: 'mizuchi', en: 'MIZUCHI', title: '機械獣　ミズチ', bar: '機械獣 ミズチ', bannerAt: 4.6,
+    id: 'mizuchi', en: 'MIZUCHI', title: { ja: '機械獣　ミズチ', en: 'MACHINE BEAST' }, bar: { ja: '機械獣 ミズチ', en: 'MACHINE BEAST' }, bannerAt: 4.6,
     introLines: [
-      { who: 'mizuchi', text: '……侵入者ヲ確認。排除スル。', hold: 0.8 },
-      { who: 'rio', text: 'ミズチ……おばあちゃんの昔話の海竜と同じ……！', hold: 1.0 },
-      { who: 'hou', text: '……以後、目標を「ミズチ」と呼称する。各機、迎撃せよ！', hold: 1.2 },
+      { who: 'mizuchi', text: { ja: '……侵入者ヲ確認。排除スル。', en: '...INTRUDER. CONFIRMED. ELIMINATE.' }, hold: 0.8 },
+      { who: 'rio', text: { ja: 'ミズチ……おばあちゃんの昔話の海竜と同じ……！', en: 'Mizuchi... Just like the sea dragon in Grandma\'s stories...!' }, hold: 1.0 },
+      { who: 'hou', text: { ja: '……以後、目標を「ミズチ」と呼称する。各機、迎撃せよ！', en: '...Designate the target "Mizuchi". All units, engage!' }, hold: 1.2 },
     ],
   },
   onBossPhase, onBossCharge, onBossDying, onBossPartDown,
@@ -476,35 +479,40 @@ export default {
   clearTime: 13.6,
   onClear(run) {
     after(1.4, () => run.kotaLost
-      ? radio('rio', '目標の沈黙を確認。……お見事よ、隊長。', { prio: 2 })
-      : radio('kota', 'やったー！　隊長、最高だよ！', { prio: 2 }));
-    after(1.6, () => radio('hou', 'よくやった、ランサー隊。アクエリアは守られた。', { hold: 1.2 }));
+      ? radio('rio', { ja: '目標の沈黙を確認。……お見事よ、隊長。', en: 'Target is down. ...Well done, Captain.' }, { prio: 2 })
+      : radio('kota', { ja: 'やったー！　隊長、最高だよ！', en: 'We did it! Captain, you\'re the best!' }, { prio: 2 }));
+    after(1.6, () => radio('hou', { ja: 'よくやった、ランサー隊。アクエリアは守られた。', en: 'Good work, Lancer Squadron. Aquelia is safe.' }, { hold: 1.2 }));
     after(7.0, () => { crossView('ibuki'); AudioSys.sfx('roll', { vol: 0.45, pitch: 0.6 }); });
-    after(9.2, () => { radio('gantetsu', '……今の機体は……', { prio: 1, hold: 1.6 }); radio('rio', '……レーダーには、何も映っていないわ。', { hold: 1.6 }); });
+    after(9.2, () => { radio('gantetsu', { ja: '……今の機体は……', en: '...That fighter just now...' }, { prio: 1, hold: 1.6 }); radio('rio', { ja: '……レーダーには、何も映っていないわ。', en: '...There\'s nothing on radar.' }, { hold: 1.6 }); });
   },
-  onFragment() { radio('rio', '今の光……何かの破片？　ずいぶん古い金属みたい……', { prio: 1 }); },
+  onFragment() { radio('rio', { ja: '今の光……何かの破片？　ずいぶん古い金属みたい……', en: 'That glint... a fragment of something? It looks like very old metal...' }, { prio: 1 }); },
   absent(run) { return run.kotaLost ? ['kota'] : []; },   // wingmen missing from the clear formation
   rank: { S: 125, A: 100, B: 70, medal: 115 },             // hits needed (S also needs no deaths)
-  resultNote(run) { return (run.savedKota ? 'コタ救出 <b>成功</b>' : 'コタ救出 <b>失敗</b>') + (run.gotFrag ? '　槍のかけら <b>取得</b>' : ''); },
+  resultNote(run) {
+    return {
+      ja: (run.savedKota ? 'コタ救出 <b>成功</b>' : 'コタ救出 <b>失敗</b>') + (run.gotFrag ? '　槍のかけら <b>取得</b>' : ''),
+      en: (run.savedKota ? 'Kota rescue <b>SUCCESS</b>' : 'Kota rescue <b>FAILED</b>') + (run.gotFrag ? '　Spear fragment <b>FOUND</b>' : ''),
+    };
+  },
   squadAfter(run, squad) { return run.kotaLost ? squad | 1 : squad; },   // Kota bailed out: under repair at the start of mission 02
 
   // ---- story mode
   map: { target: 'aquelia' },
   briefing: {
     lines: [
-      { who: 'hou', text: 'ランサー隊、聞こえるか。ホウだ。' },
-      { who: 'hou', text: '一時間前、惑星アクエリアの沿岸に、所属不明の機械の軍勢が上陸した。' },
-      { who: 'hou', text: '敵は海から次々と現れ、沿岸に前線基地を築いている。' },
-      { who: 'hou', text: '海上から進入し、峡谷を抜けて、敵の前線基地を突破せよ。' },
-      { who: 'hou', text: '……無理をするな、ランサー1。全員で帰ってこい。' },
+      { who: 'hou', text: { ja: 'ランサー隊、聞こえるか。ホウだ。', en: 'Lancer Squadron, do you read me? This is Hou.' } },
+      { who: 'hou', text: { ja: '一時間前、惑星アクエリアの沿岸に、所属不明の機械の軍勢が上陸した。', en: 'One hour ago, an army of unidentified machines landed on the coast of planet Aquelia.' } },
+      { who: 'hou', text: { ja: '敵は海から次々と現れ、沿岸に前線基地を築いている。', en: 'They keep coming out of the sea, and they\'re building a forward base on the shore.' } },
+      { who: 'hou', text: { ja: '海上から進入し、峡谷を抜けて、敵の前線基地を突破せよ。', en: 'Go in over the ocean, make it through the canyon, and break through their forward base.' } },
+      { who: 'hou', text: { ja: '……無理をするな、ランサー1。全員で帰ってこい。', en: '...Don\'t push yourself, Lancer 1. Bring everyone home.' } },
     ],
-    objective: 'アクエリア沿岸の敵部隊を撃破し、前線基地を突破せよ',
+    objective: { ja: 'アクエリア沿岸の敵部隊を撃破し、前線基地を突破せよ', en: 'Destroy the enemy forces on the Aquelia coast and break through their forward base' },
   },
   talk: [
-    { who: 'rio', text: 'ミズチの残骸から、信号を拾ったわ。どこかへ向けて、何かを送り続けてる。' },
-    { who: 'rio', text: '発信源は……サルガッソ宙域。難破船が漂う「船の墓場」よ。' },
-    { who: 'gantetsu', text: '……あんな所に、何がある。' },
-    { who: 'hou', text: '確かめるしかあるまい。ランサー隊、補給が済みしだい、サルガッソへ向かえ。' },
-    { who: 'kota', text: '休む暇なしだね……。でも、行こう、隊長！' },
+    { who: 'rio', text: { ja: 'ミズチの残骸から、信号を拾ったわ。どこかへ向けて、何かを送り続けてる。', en: 'I picked up a signal from Mizuchi\'s wreckage. It\'s still transmitting something, somewhere.' } },
+    { who: 'rio', text: { ja: '発信源は……サルガッソ宙域。難破船が漂う「船の墓場」よ。', en: 'The source is... the Sargasso Sector. The "Ship Graveyard", where wrecks drift.' } },
+    { who: 'gantetsu', text: { ja: '……あんな所に、何がある。', en: '...What could be out there?' } },
+    { who: 'hou', text: { ja: '確かめるしかあるまい。ランサー隊、補給が済みしだい、サルガッソへ向かえ。', en: 'Only one way to find out. Lancer Squadron, head for the Sargasso as soon as you\'ve resupplied.' } },
+    { who: 'kota', text: { ja: '休む暇なしだね……。でも、行こう、隊長！', en: 'No rest for us, huh... But let\'s go, Captain!' } },
   ],
 };
