@@ -5,10 +5,10 @@
   "description": "NOVA LANCER — a Star Fox-inspired 3D rail shooter for the browser (three.js, procedural audio)",
   "author": "たぬ",
   "license": "MIT",
-  "homepage": "https://tanuu5.github.io/nova-lancer/",
+  "homepage": "https://nova-lancer.zerosparse.com/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tanuu5/nova-lancer.git"
+    "url": "https://github.com/zerosparse-games/nova-lancer.git"
   },
   "type": "module",
   "scripts": {
