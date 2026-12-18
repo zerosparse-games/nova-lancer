@@ -4,7 +4,7 @@
 
 ![夕焼けの海を編隊で飛ぶランサー隊](docs/screenshots/hero.jpg)
 
-**▶ ブラウザで遊ぶ：https://tanuu5.github.io/nova-lancer/**
+**▶ ブラウザで遊ぶ：https://nova-lancer.zerosparse.com/**
 
 **Claude Code × Claude Opus 5.5（MAX）** で、依頼 1 回・約 1 時間 40 分で作りました（トークン使用量は[制作について](#制作について)に記載）。
 
