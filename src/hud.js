@@ -5,6 +5,7 @@ import { Input } from './input.js';
 import { AudioSys } from './audio.js';
 import { portraitSVG, CHARACTERS } from './portraits.js';
 import { WSTATE } from './weapons.js';
+import { tr, lang, LANGS, LANG_NAMES, applyLang, onLangChange, typeRate, blipEvery, holdPerChar } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const EL = {};
@@ -22,10 +23,12 @@ export function initHUD() {
   EL.shieldBar = EL['g-shield'].querySelector('.g-bar');
   EL.boostFill = EL['g-boost'].querySelector('.g-fill');
   ctx = EL.hudc.getContext('2d');
+  applyLang();
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
   initMenus();
   initTouch();
+  onLangChange(() => { refreshTitle(); refreshSettings(); if (rcur) EL.rname.innerHTML = radioName(rcur.who); });
 }
 
 function resizeCanvas() {
@@ -66,7 +69,7 @@ export class Menu {
     });
   }
   visibleItems() { return this.items.filter(it => !it.hidden && it.offsetParent !== null); }
-  // focus() counts visible items only, and some items can be hidden (つづきから, ミッション選択, results)
+  // focus() counts visible items only, and some items can be hidden (continue, mission select, results)
   focusItem(it, silent) { const i = this.visibleItems().indexOf(it); if (i >= 0) this.focus(i, silent); }
   focus(i, silent) {
     const vis = this.visibleItems();
@@ -113,7 +116,7 @@ function initMenus() {
     } else if (act === 'controls') { openSub('controls', 'title'); }
     else if (act === 'settings') { openSub('settings', 'title'); }
   });
-  // ストーリー: continue / new / password / prologue
+  // story sub-menu: continue / new / password / prologue
   MENUS.storymenu = new Menu(EL.storymenu, (act) => {
     if (act === 'back') { AudioSys.sfx('uiBack'); showTitleMenu('main', 'story'); }
     else MENU_CB.story?.(act);
@@ -133,6 +136,9 @@ function initMenus() {
       const order = ['auto', 'low', 'medium', 'high'];
       S.quality = order[(order.indexOf(S.quality) + (dir || 1) + order.length) % order.length];
       saveSettings(); refreshSettings(); MENU_CB.quality?.(S.quality); AudioSys.sfx('uiSelect');
+    } else if (act === 'lang') {
+      S.lang = LANGS[(LANGS.indexOf(lang()) + (dir || 1) + LANGS.length) % LANGS.length];
+      saveSettings(); applyLang(); AudioSys.sfx('uiSelect');
     } else if (act === 'back') closeSub();
   });
   MENUS.pause = new Menu(EL.pause, (act) => {
@@ -202,8 +208,8 @@ export function refreshTitle(info) {
   EL.best.innerHTML = b ? `BEST <b>${b.score.toLocaleString()}</b>　HITS <b>${b.hits}</b>　RANK <b>${b.rank}</b>` : 'BEST <b>0</b>';
   EL['mi-select'].hidden = !t.canSelect;
   EL['mi-continue'].hidden = !t.cont;
-  if (t.cont) EL.contval.textContent = t.cont.label;
-  EL.newhint.textContent = t.hasSave ? 'NEW GAME · 上書き' : 'NEW GAME';
+  if (t.cont) EL.contval.textContent = tr(t.cont.label);
+  EL.newhint.textContent = t.hasSave ? tr({ ja: '上書き', en: 'OVERWRITES SAVE' }) : '';
   EL['tfoot-r'].textContent = t.footR;
 }
 function refreshSettings() {
@@ -214,6 +220,7 @@ function refreshSettings() {
   $('s-invert').textContent = S.invertY ? 'ON' : 'OFF';
   $('s-shake').textContent = S.shake ? 'ON' : 'OFF';
   $('s-quality').textContent = S.quality.toUpperCase();
+  $('s-lang').textContent = LANG_NAMES[lang()];
 }
 
 export function titlePressed() {
@@ -267,15 +274,23 @@ export function radio(who, text, opts = {}) {
 }
 export function clearRadio() { radioQ.length = 0; rcur = null; EL.radio.classList.remove('on'); }
 
+// Name plate for a comm window: the name in the current language, then the call sign.
+export function radioName(who) {
+  const C = CHARACTERS[who] || { name: String(who).toUpperCase(), role: '', color: '#fff' };
+  const name = lang() === 'ja' ? (C.nameJa || C.name) : (C.nameEn || C.name);
+  return `<span style="color:${C.color}">${name}</span><small>${C.role}</small>`;
+}
+
 function startRadio(m) {
   const C = CHARACTERS[m.who] || { name: m.who.toUpperCase(), role: '', color: '#fff' };
   EL.rface.innerHTML = portraitSVG(m.who);
   EL.rface.classList.add('static');
-  EL.rname.innerHTML = `<span style="color:${C.color}">${C.nameJa || C.name}</span><small>${C.name} · ${C.role}</small>`;
+  EL.rname.innerHTML = radioName(m.who);
   EL.rtext.textContent = '';
   EL.rtext.classList.toggle('enemy', !!C.enemy);
   EL.radio.classList.add('on');
   m.svg = EL.rface.querySelector('svg');
+  m.text = tr(m.text);
   m.chars = [...m.text];
   m.shown = 0; m.t = 0; m.typeT = 0; m.mouthT = 0; m.blinkT = 1 + Math.random() * 2; m.state = 'open';
   AudioSys.sfx('radio', { vol: 0.6 });
@@ -295,12 +310,12 @@ function updateRadio(dt) {
   if (m.t > 0.18) EL.rface.classList.remove('static');
   if (m.t < 0.22) return;
   if (m.shown < m.chars.length) {
-    m.typeT += dt * 30;
+    m.typeT += dt * typeRate(30);
     while (m.typeT >= 1 && m.shown < m.chars.length) {
       m.typeT -= 1;
       const ch = m.chars[m.shown++];
       EL.rtext.textContent += ch;
-      if (m.shown % 2 === 0) AudioSys.voiceBlip(m.who, ch);
+      if (m.shown % blipEvery() === 0) AudioSys.voiceBlip(m.who, ch);
     }
     m.mouthT += dt;
     if (m.svg) m.svg.classList.toggle('open', Math.floor(m.mouthT * 10) % 2 === 0);
@@ -308,7 +323,7 @@ function updateRadio(dt) {
   } else {
     if (m.svg) m.svg.classList.remove('open');
     m.doneT += dt;
-    if (m.doneT > m.hold + m.chars.length * 0.02) {
+    if (m.doneT > m.hold + m.chars.length * holdPerChar()) {
       EL.radio.classList.remove('on');
       rcur = null;
       m.gap = true;
@@ -325,6 +340,7 @@ export function radioBusy() { return !!rcur || radioQ.length > 0; }
 let tipT = 0, tipWait = null;
 // `touchHtml` replaces keyboard hints on touch devices (keyboard-only hints are skipped there).
 export function tip(html, dur = 5, touchHtml) {
+  html = tr(html); touchHtml = tr(touchHtml);
   if (Input.touchEnabled) { if (touchHtml === undefined && html.includes('<kbd>')) return; if (touchHtml) html = touchHtml; }
   // On short or narrow screens the tip lands on top of the banner, so it waits until the banner has faded out.
   if (bannerT > 0) { tipWait = { html, dur, gap: 0.5 }; return; }
@@ -336,8 +352,9 @@ let bannerT = 0;
 export function banner(small, big, sub = '', dur = 3.2, cls = '') {
   const b = EL.banner;
   b.className = cls;
-  b.querySelector('.b-small').textContent = small;
-  b.querySelector('.b-big').textContent = big;
+  sub = tr(sub);
+  b.querySelector('.b-small').textContent = tr(small);
+  b.querySelector('.b-big').textContent = tr(big);
   b.querySelector('.b-sub').textContent = sub;
   b.querySelector('.b-line').style.display = sub ? 'block' : 'none';
   void b.offsetWidth;
@@ -349,7 +366,7 @@ export function warning(on) { EL.warning.classList.toggle('on', on); }
 let bossOn = false, bossFrac = 1;
 export function bossBar(on, info) {
   bossOn = on;
-  if (info) { EL.bossen.textContent = info.en; EL.bossja.textContent = info.bar; }
+  if (info) { EL.bossen.textContent = info.en; EL.bossja.textContent = tr(info.bar); }
   EL.boss.classList.toggle('on', on);
 }
 export function setBossHP(f) {
@@ -530,7 +547,7 @@ function bracket(x, y, r, l) {
 let resAnim = null;
 export function showResults(data) {
   showScreen('results');
-  if (data.sub) EL.ressub.textContent = data.sub;
+  if (data.sub) EL.ressub.textContent = tr(data.sub);
   // story: next / title — mission select: retry / select / title
   const story = data.mode === 'story';
   EL['res-next'].hidden = !story;
@@ -541,7 +558,7 @@ export function showResults(data) {
   grid.innerHTML = '';
   const rows = data.rows;
   const cells = rows.map(r => {
-    const dt = document.createElement('dt'); dt.textContent = r.label;
+    const dt = document.createElement('dt'); dt.textContent = tr(r.label);
     const dd = document.createElement('dd'); dd.innerHTML = '0';
     grid.append(dt, dd);
     dt.style.opacity = dd.style.opacity = '0';
@@ -587,4 +604,4 @@ export function updateResults(rdt) {
 }
 export function skipResults() { if (resAnim && !resAnim.done) { resAnim.t = 1e3; updateResults(0); return true; } return false; }
 
-export function setGameOverText(t) { EL['go-sub'].textContent = t; }
+export function setGameOverText(t) { EL['go-sub'].textContent = tr(t); }

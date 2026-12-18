@@ -1,126 +1,133 @@
-# NOVA LANCER（ノヴァ・ランサー）
+# NOVA LANCER
 
-![夕焼けの海を編隊で飛ぶランサー隊](docs/screenshots/hero.jpg)
+**English** | [日本語](README.ja.md)
 
-**▶ ブラウザで遊ぶ：https://tanuu5.github.io/nova-lancer/**
+![The Lancer squadron flying in formation over a sunset sea](docs/screenshots/hero.jpg)
 
-**Claude Code × Claude Opus 5.5（MAX）** で、依頼 1 回・約 1 時間 40 分で作りました（トークン使用量は[制作について](#制作について)に記載）。
+**▶ Play in your browser: https://tanuu5.github.io/nova-lancer/**
 
-スターフォックス系の 3D レールシューティングを、ブラウザ向けにゼロから作ったオリジナル作品です。
-Three.js で描画し、地形・海・空・機体・ボスはすべてコードで生成しています。BGM・効果音・無線のキャラクターボイス（ブリップ音）も Web Audio でその場で合成していて、画像ファイルと音声ファイルは 1 つも使っていません。
+Built with **Claude Code × Claude Opus 5.5 (MAX)** from a single request, in about 1 hour 40 minutes (token usage is listed under [About the making](#about-the-making)).
+
+An original 3D rail shooter in the style of Star Fox, built from scratch for the browser.
+It renders with Three.js, and the terrain, sea, sky, ships and bosses are all generated in code. The music, sound effects and the characters' radio voices (blip sounds) are synthesized on the fly with Web Audio, so the game uses no image or audio files at all.
+
+The game is playable in **English and Japanese**. It picks the language from your browser the first time it starts, and you can switch at any time under **SETTINGS → LANGUAGE**.
 
 | | |
 | --- | --- |
-| ![ツインレーザーで敵編隊を狙う海上戦](docs/screenshots/ocean.jpg) | ![赤い岩の峡谷と倒れてくる岩柱](docs/screenshots/canyon.jpg) |
-| ![ネオンが光る夜の要塞都市](docs/screenshots/fortress.jpg) | ![海から現れる海竜型ボス「ミズチ」](docs/screenshots/boss-rise.jpg) |
+| ![A battle over the sea, aiming twin lasers at an enemy formation](docs/screenshots/ocean.jpg) | ![A red-rock canyon with a toppling rock pillar](docs/screenshots/canyon.jpg) |
+| ![A fortress city at night with glowing neon](docs/screenshots/fortress.jpg) | ![The sea-dragon boss Mizuchi rising from the ocean](docs/screenshots/boss-rise.jpg) |
 
-## ステージ
+## Stages
 
-**MISSION 01「AZURE COAST」**（約 3 分 ＋ ボス戦）
+**MISSION 01 "AZURE COAST"** (about 3 minutes + boss fight)
 
-1. **夕焼けの海**：岩のアーチ、海から突き出た岩柱、編隊を組んで飛んでくる敵機、追われた僚機の救出
-2. **赤い岩の峡谷**：蛇行する谷、倒れてくる岩柱、橋の上の砲台、機雷
-3. **夜の要塞都市**：ネオンの摩天楼、対空砲火、エネルギーゲート
-4. **ボス「ミズチ」**：海中から現れる機械の海竜。背中の砲台を壊すと口の中のコアが弱点として出てきます。掃射ビームや追尾ミサイルに注意
+1. **Sunset sea**: rock arches, rock pillars jutting out of the water, enemy fighters flying in formation, and a wingman to rescue from pursuers
+2. **Red-rock canyon**: a winding gorge, toppling rock pillars, turrets on a bridge, and mines
+3. **Fortress city at night**: neon skyscrapers, anti-aircraft fire, and energy gates
+4. **Boss "Mizuchi"**: a mechanical sea dragon that surfaces from the ocean. Destroy the turrets on its back to expose its weak point, the core in its mouth. Watch out for its sweeping beam and homing missiles
 
-![口のコアを光らせて掃射ビームを放つミズチ](docs/screenshots/boss-beam.jpg)
+![Mizuchi firing its sweeping beam, the core in its mouth glowing](docs/screenshots/boss-beam.jpg)
 
-## できること
+## Features
 
-- チャージショット（長押し）でロックオン、ホーミング弾でまとめて撃墜
-- スマートボム、ローリング（敵弾をはじく）、ブースト／ブレーキ
-- リング（シールド回復）、ゴールドリング 3 つで最大シールドアップ（さらに 3 つで 1UP）、レーザー強化、チェックポイント
-- 僚機 3 人（コタ／ガンテツ／リオ）と司令部（ホウ司令）の無線。喋るたびに顔グラフィックの口が動きます
-- 出撃演出、ボス登場の演出、勝利後の旋回カメラ、リザルト画面（ランク・メダル・ハイスコア保存）
-- 難易度 3 段階、キーボード／マウス／ゲームパッド／スマホのタッチ操作に対応
-- 重い環境では描画解像度を自動で下げます（設定で画質の固定も可能）
+- Charge shot (hold fire) to lock on and take down groups of enemies with homing shots
+- Smart bombs, rolls (deflect enemy fire), boost and brake
+- Rings (restore shield), gold rings (3 raise your max shield, 3 more give a 1UP), laser upgrades, and checkpoints
+- Radio chatter from three wingmen (Kota, Gantetsu and Rio) and HQ (Commander Hou). Their portraits move their mouths as they talk
+- Launch sequence, boss entrance, a circling camera after victory, and a results screen (rank, medal, saved high score)
+- Three difficulty levels; plays with keyboard, mouse, gamepad, or touch on phones
+- English and Japanese text, switchable in the settings
+- Lowers the rendering resolution automatically on slower machines (you can also lock the quality in the settings)
 
-## 操作方法
+## Controls
 
-| 操作 | キーボード | ゲームパッド |
+| Action | Keyboard | Gamepad |
 | --- | --- | --- |
-| 移動 | W A S D / 矢印キー | 左スティック / 十字キー |
-| ショット（長押しでチャージ → 離してロックオン弾） | J / Space / Z / 左クリック | A |
-| スマートボム（もう一度押すと即起爆） | K / B / X / 右クリック | B / Y |
-| ブースト | L / Shift / C | R2 |
-| ブレーキ | I / V | L2 / X |
-| ローリング（素早く 2 回押す。押し続けると機体を傾けて鋭く旋回） | Q / E（U / O） | L1 / R1 |
-| ポーズ | Esc / P | Start |
+| Move | W A S D / arrow keys | Left stick / D-pad |
+| Shot (hold to charge → release to fire lock-on shots) | J / Space / Z / left click | A |
+| Smart bomb (press again to detonate immediately) | K / B / X / right click | B / Y |
+| Boost | L / Shift / C | R2 |
+| Brake | I / V | L2 / X |
+| Roll (double-tap; hold to bank the ship into a sharp turn) | Q / E (U / O) | L1 / R1 |
+| Pause | Esc / P | Start |
 
-スマホでは画面左下のドラッグで移動、右下のボタンで各操作をします（タイトル画面の「操作方法」に、タッチ操作の一覧があります）。
-音はブラウザの仕様上、最初にキーを押すか画面をクリック（タップ）してから鳴り始めます。
+On phones, drag on the lower left of the screen to move, and use the buttons on the lower right for everything else (the title screen's CONTROLS page lists the touch controls).
+Because of how browsers work, sound starts only after your first key press or click (tap) on the page.
 
-## 制作について
+## About the making
 
-企画・ディレクション：**たぬ**　／　開発：**Claude Code（Claude Opus 5.5・推論レベル MAX）**
+Concept and direction: **Tanu**　/　Development: **Claude Code (Claude Opus 5.5, reasoning level MAX)**
 
-最初の依頼はこの一文だけでした。
+The first request was just this one sentence (translated from Japanese):
 
-> Three.js等を使って、それでなくても良いですけど、スターフォックスみたいなゲーム作れます？可能な限りリッチな品質でお願いしたく。
+> Could you make a game like Star Fox, using Three.js or something (doesn't have to be that)? I'd like it to be as rich in quality as possible.
 
-設計からコード、演出、テストまでを Claude がひと続きの作業として進めました。音楽・効果音と、無線の顔グラフィックはサブエージェント 2 体に並行して任せ、本体はその間に 3D 部分を作っています。
-画面が表示されていない環境でも検証できるように、フレームを 1 コマずつ進める仕組みと、敵を追いかけて撃つ自動操縦のテスト機を用意し、それで最初から最後まで通しでプレイして確認しました。
+Claude carried out the design, code, presentation and testing as one continuous piece of work. The music and sound effects, and the radio portraits, were handed to two sub-agents working in parallel, while the main agent built the 3D parts in the meantime.
+So that the game could be checked even without a display, Claude added a way to advance the game one frame at a time and an autopilot test pilot that chases and shoots enemies, and used them to play through the whole mission from start to finish.
 
-### Opus 5.5（MAX）のトークン使用量（ゲーム本体の制作、1 回の依頼ぶん）
+### Opus 5.5 (MAX) token usage (building the game itself, from the one request)
 
-| 項目 | 値 |
+| Item | Value |
 | --- | --- |
-| 制作時間 | 約 1 時間 40 分 |
-| API 呼び出し | 312 回（本体 219 ／ 音楽・効果音 51 ／ 顔グラフィック 42） |
-| 出力トークン | 約 120 万（うち思考 約 78 万） |
-| 処理したトークンの合計 | 約 1 億 4,800 万 |
-| └ うちキャッシュからの再読み込み | 約 1 億 4,500 万（98%） |
-| └ キャッシュへの書き込み | 約 154 万 |
-| ソースコード | 約 9,600 行（JavaScript 16 ファイル ＋ HTML/CSS） |
+| Build time | About 1 hour 40 minutes |
+| API calls | 312 (main 219 / music and sound effects 51 / portraits 42) |
+| Output tokens | About 1.2 million (of which about 780,000 thinking) |
+| Total tokens processed | About 148 million |
+| └ of which re-read from cache | About 145 million (98%) |
+| └ written to cache | About 1.54 million |
+| Source code | About 9,600 lines (16 JavaScript files + HTML/CSS) |
 
-処理量の大半は「会話の履歴をキャッシュから読み直す」分です。キャッシュの読み込みは通常の入力より大幅に安く扱われるため、見かけの数字ほど重いわけではありません。
-この表には、ゲーム完成後に GitHub へ公開する作業のぶんは含めていません。
+Most of the processing is "re-reading the conversation history from the cache". Cache reads are priced far below normal input, so this is much lighter than the raw numbers suggest.
+This table does not include the work of publishing the game to GitHub after it was finished.
 
-## 更新履歴
+## Changelog
 
-- **2026-10-06**：僚機（コタ／ガンテツ／リオ）が、序盤のあとは自機の後ろを飛ぶようになりました。ふだんは画面の外から援護射撃をして、ときどき 1 機ずつ前に出てきます（無線で話すときに出てくることもあります）。コタが敵に追われる場面、ボスの登場時、クリア時は、これまでどおり前に見えます。あわせて、タイトル画面に著作権表記（© 2026 たぬ）を入れました。
-- **2026-09-27**：スマホで、「操作方法」の画面と、クリア時の「MISSION COMPLETE」の表示が崩れていた不具合を修正しました（「MISSION COMPLETE」は PC でも文字が横一列に並んでいました）。あわせて、スマホの「操作方法」ではタッチ操作の説明を先に出すようにし、ミッション開始直後の操作ヒントがミッション名と重ならないようにしました。
-- **2026-09-26**：通常弾・敵のレーザー弾・ボスの掃射ビームが、画面に描画されていなかった不具合を修正しました（公開後のプレイで見つかったものです）。あわせて通常弾を少し遅く・長く・太くし、先端を光らせて見やすくしました。
-- **2026-09-24**：公開
+- **2026-12-17**: Added English. The game now shows its text in either English or Japanese, one language at a time, chosen from the browser's language on first start and switchable under SETTINGS → LANGUAGE. The README is now in English, with the Japanese version in [README.ja.md](README.ja.md).
+- **2026-10-06**: After the opening section, the wingmen (Kota, Gantetsu and Rio) now fly behind your ship. They usually give covering fire from off-screen and occasionally come forward one at a time (sometimes when they talk on the radio). They still appear in front, as before, when Kota is being chased by enemies, when the boss appears, and when you clear the mission. A copyright notice (© 2026 Tanu) was also added to the title screen.
+- **2026-09-27**: Fixed the layout of the CONTROLS screen and of the "MISSION COMPLETE" display on clearing the mission, which were broken on phones ("MISSION COMPLETE" was also laid out in a single row of letters on PC). On phones, the CONTROLS screen now shows the touch controls first, and the control hints right after a mission starts no longer overlap the mission name.
+- **2026-09-26**: Fixed normal shots, enemy laser shots and the boss's sweeping beam not being drawn on screen (found by playing after release). Normal shots were also made a little slower, longer and thicker, with glowing tips, so they are easier to see.
+- **2026-09-24**: Released
 
-## 開発
+## Development
 
 ```bash
 npm install
-npm run build   # index.html（単体で動く 1 ファイル）を生成
-npm run dev     # ソースを監視して開発ビルド（ソースマップ付き）
+npm run build   # generates index.html (a single self-contained file)
+npm run dev     # watches the sources and makes development builds (with source maps)
 ```
 
-`index.html` はビルドで生成されるファイルで、GitHub Pages はこれをそのまま配信しています。three.js ごと 1 ファイルに入っているので、ダウンロードしてダブルクリックでも遊べます（フォントだけは Google Fonts から読み込みます）。
+`index.html` is generated by the build, and GitHub Pages serves it as-is. It bundles three.js into a single file, so you can also download it and double-click it to play (only the fonts are loaded from Google Fonts).
 
-開発ビルド（`npm run dev` か `node tools/build.mjs --dev`）では、ブラウザのコンソールから次のテスト用機能が使えます。
+In a development build (`npm run dev` or `node tools/build.mjs --dev`), the following test functions are available from the browser console.
 
-- `__jump(距離)`：ステージの任意の地点から開始（例：`__jump(10600)` でボス直前）
-- `__step(フレーム数)`：ゲームを指定したフレーム数だけ進める
-- `__bot(フレーム数)`：敵を追いかけて撃つ自動操縦で進める
+- `__jump(distance)`: start from any point in the stage (e.g. `__jump(10600)` starts just before the boss)
+- `__step(frames)`: advance the game by the given number of frames
+- `__bot(frames)`: advance with the autopilot that chases and shoots enemies
 
-### ファイル構成
+### Files
 
-| ファイル | 内容 |
+| File | Contents |
 | --- | --- |
-| `src/main.js` | 起動処理、ゲームの状態遷移、メインループ、演出カメラ |
-| `src/gfx.js` | レンダラー、ポストエフェクト（ブルーム・色収差・レンズフレアなど）、空、大気フォグ、環境マップ |
-| `src/world.js` | 進行ルート、地形のストリーミング生成、海、雲、装飾、時間帯ごとの色 |
-| `src/ship.js` | 自機のモデル・操縦・ダメージ、追従カメラ |
-| `src/weapons.js` | レーザー、チャージショットとロックオン、ボム、敵弾 |
-| `src/enemies.js` | 敵のモデル・動き・攻撃 |
-| `src/boss.js` | ボス「ミズチ」 |
-| `src/wingmen.js` | 僚機 AI |
-| `src/props.js` | リング、アイテム、岩のアーチ、岩柱、橋、タワー、エネルギーゲート |
-| `src/level.js` | ステージ進行（敵の出現、無線、チュートリアル） |
-| `src/hud.js` | HUD、無線ウィンドウ、メニュー、リザルト、タッチ操作 |
-| `src/audio.js` | BGM・効果音・キャラクターボイスの合成 |
-| `src/portraits.js` | 無線ウィンドウの顔グラフィック（SVG） |
-| `src/template.html` | HTML と CSS（ビルド時にスクリプトを埋め込み） |
+| `src/main.js` | Startup, game state transitions, main loop, cinematic cameras |
+| `src/gfx.js` | Renderer, post-processing (bloom, chromatic aberration, lens flares, etc.), sky, atmospheric fog, environment map |
+| `src/world.js` | Rail path, streamed terrain generation, sea, clouds, decorations, time-of-day colors |
+| `src/ship.js` | Player ship model, flight and damage, chase camera |
+| `src/weapons.js` | Lasers, charge shot and lock-on, bombs, enemy shots |
+| `src/enemies.js` | Enemy models, movement and attacks |
+| `src/boss.js` | Boss "Mizuchi" |
+| `src/wingmen.js` | Wingman AI |
+| `src/props.js` | Rings, items, rock arches, rock pillars, bridges, towers, energy gates |
+| `src/level.js` | Stage progression (enemy spawns, radio, tutorial) |
+| `src/hud.js` | HUD, radio window, menus, results, touch controls |
+| `src/i18n.js` | Language setting (English / Japanese) and text lookup |
+| `src/audio.js` | Synthesis of music, sound effects and character voices |
+| `src/portraits.js` | Radio window portraits (SVG) |
+| `src/template.html` | HTML and CSS (scripts are embedded at build time) |
 
-## クレジット・ライセンス
+## Credits and license
 
-- コード：MIT License（[LICENSE](LICENSE)）
-- 3D 描画：[three.js](https://threejs.org/)（MIT License、`index.html` に同梱）
-- フォント：Russo One、Oxanium、M PLUS 1、DotGothic16（Google Fonts、SIL Open Font License）
-- 登場キャラクター・機体・楽曲・ステージはすべてこの作品のためのオリジナルです。任天堂『スターフォックス』シリーズとは無関係で、同シリーズの名称・キャラクター・楽曲・素材は使用していません。
+- Code: MIT License ([LICENSE](LICENSE))
+- 3D rendering: [three.js](https://threejs.org/) (MIT License, bundled in `index.html`)
+- Fonts: Russo One, Oxanium, M PLUS 1, DotGothic16 (Google Fonts, SIL Open Font License)
+- All characters, ships, music and stages are original to this game. It is not affiliated with Nintendo's Star Fox series and uses none of that series' names, characters, music or assets.

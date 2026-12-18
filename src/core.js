@@ -157,11 +157,16 @@ const BEST_KEY = 'novaLancer.best.v1';
 export const DEFAULT_SETTINGS = {
   master: 0.8, music: 0.65, sfx: 0.9,
   invertY: false, shake: true, quality: 'auto', difficulty: 'normal',
+  lang: null,   // 'en' | 'ja'; null until chosen, then the browser's language decides (see loadSettings)
 };
 
 export function loadSettings() {
   let s = { ...DEFAULT_SETTINGS };
   try { const raw = localStorage.getItem(SETTINGS_KEY); if (raw) s = { ...s, ...JSON.parse(raw) }; } catch (e) { /* storage unavailable */ }
+  if (s.lang !== 'en' && s.lang !== 'ja') {
+    const list = (typeof navigator !== 'undefined' && (navigator.languages?.length ? navigator.languages : [navigator.language])) || [];
+    s.lang = list.some(l => /^ja\b/i.test(l || '')) ? 'ja' : 'en';
+  }
   return s;
 }
 export function saveSettings() {

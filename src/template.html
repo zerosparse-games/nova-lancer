@@ -2,7 +2,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tanuu5.github.io/nova-lancer/">
 <meta property="og:title" content="NOVA LANCER">
-<meta property="og:description" content="ブラウザ向けにゼロから作った、オリジナルの 3D レールシューティング。">
+<meta property="og:description" content="An original 3D rail shooter, built from scratch for the browser.">
 <meta property="og:image" content="https://tanuu5.github.io/nova-lancer/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -378,6 +378,18 @@
   @media (prefers-reduced-motion: reduce) {
     .press, #warning.on, .hits.pop, #title .logo, #title .logo .l2, .comm.wait .c-next, .story-box.wait .c-next, .pw-slots span.cur { animation: none; }
   }
+
+  /* ---- English: hide Japanese-only subtitles, and narrow the wide tracking the Japanese labels use */
+  html[lang="en"] .ja-only { display: none !important; }
+  html[lang="en"] .p-title:has(+ .ja-only) { margin-bottom: 18px; }
+  html[lang="en"] .chars-head .p-title { margin-bottom: 0; }
+  html[lang="en"] .p-sub { letter-spacing: .1em; }
+  html[lang="en"] .mi { letter-spacing: .08em; }
+  html[lang="en"] .k-head { letter-spacing: .1em; }
+  html[lang="en"] #banner .b-sub { letter-spacing: .14em; }
+  html[lang="en"] #warning .w-sub { letter-spacing: .3em; }
+  html[lang="en"] .boss-name span:last-child { letter-spacing: .12em; }
+  html[lang="en"] #tip { white-space: normal; text-wrap: balance; }
 </style>
 <!-- @@BODY@@ -->
 <div id="app">
@@ -387,7 +399,7 @@
     <div class="hud-tl">
       <div class="g-row" id="g-shield"><div class="g-label">SHIELD</div><div class="g-bar"><div class="g-ghost"></div><div class="g-fill"></div><div class="g-ticks"></div></div></div>
       <div class="g-row" id="g-boost"><div class="g-label">BOOST</div><div class="g-bar"><div class="g-fill"></div></div></div>
-      <div class="gold-rings" id="gold" aria-label="ゴールドリング"><i></i><i></i><i></i></div>
+      <div class="gold-rings" id="gold" aria-label="ゴールドリング" data-en-aria="Gold rings"><i></i><i></i><i></i></div>
       <div class="lives" id="lives"></div>
     </div>
     <div class="hud-tr">
@@ -401,7 +413,7 @@
       <div class="bombs" id="bombs"></div>
     </div>
     <div id="boss">
-      <div class="boss-name"><span id="bossen">MIZUCHI</span><span id="bossja">機械獣 ミズチ</span></div>
+      <div class="boss-name"><span id="bossen">MIZUCHI</span><span id="bossja"></span></div>
       <div class="boss-bar"><div class="ghost" id="bossghost"></div><div id="bossfill"></div></div>
     </div>
     <div id="tip"></div>
@@ -410,7 +422,7 @@
       <div class="r-body"><div class="r-name" id="rname"></div><div class="r-text" id="rtext"></div></div>
     </div>
     <div id="banner"><div class="b-small"></div><div class="b-big"></div><div class="b-line"></div><div class="b-sub"></div></div>
-    <div id="warning"><div class="w-bar"></div><div class="w-sub">巨大反応接近</div><div class="w-text">WARNING</div><div class="w-bar"></div></div>
+    <div id="warning"><div class="w-bar"></div><div class="w-sub" data-en="MASSIVE SIGNAL APPROACHING">巨大反応接近</div><div class="w-text">WARNING</div><div class="w-bar"></div></div>
   </div>
 
   <div id="touch" class="layer">
@@ -423,68 +435,68 @@
       <button class="t-btn" data-code="TouchBoost">BOOST</button>
       <button class="t-btn fire" data-code="TouchFire">FIRE</button>
     </div>
-    <button class="t-pause" id="tpause" aria-label="ポーズ">II</button>
+    <button class="t-pause" id="tpause" aria-label="ポーズ" data-en-aria="Pause">II</button>
   </div>
 
   <section id="title" class="screen">
     <div class="scrim"></div>
     <div class="t-wrap">
       <h1 class="logo">NOVA<span class="l2">LANCER</span></h1>
-      <div class="logo-jp">ノヴァ・ランサー</div>
+      <div class="logo-jp ja-only">ノヴァ・ランサー</div>
       <div class="press" id="press">PRESS ANY KEY</div>
       <div class="menu" id="mainmenu" hidden>
-        <button class="mi" data-act="story"><span>ストーリー</span><span class="en">STORY</span></button>
-        <button class="mi" data-act="select" id="mi-select" hidden><span>ミッション選択</span><span class="en">MISSION SELECT</span></button>
-        <button class="mi" data-act="chars"><span>キャラクター</span><span class="en">CHARACTERS</span></button>
-        <button class="mi" data-act="diff"><span>難易度</span><span class="val" id="diffval">NORMAL</span></button>
-        <button class="mi" data-act="controls"><span>操作方法</span><span class="en">CONTROLS</span></button>
-        <button class="mi" data-act="settings"><span>設定</span><span class="en">SETTINGS</span></button>
+        <button class="mi" data-act="story"><span data-en="STORY">ストーリー</span></button>
+        <button class="mi" data-act="select" id="mi-select" hidden><span data-en="MISSION SELECT">ミッション選択</span></button>
+        <button class="mi" data-act="chars"><span data-en="CHARACTERS">キャラクター</span></button>
+        <button class="mi" data-act="diff"><span data-en="DIFFICULTY">難易度</span><span class="val" id="diffval">NORMAL</span></button>
+        <button class="mi" data-act="controls"><span data-en="CONTROLS">操作方法</span></button>
+        <button class="mi" data-act="settings"><span data-en="SETTINGS">設定</span></button>
       </div>
       <div class="menu" id="storymenu" hidden>
-        <button class="mi" data-act="continue" id="mi-continue" hidden><span>つづきから</span><span class="val" id="contval">MISSION 01</span></button>
-        <button class="mi" data-act="new"><span>はじめから</span><span class="en" id="newhint">NEW GAME</span></button>
-        <button class="mi" data-act="password"><span>パスワード</span><span class="en">PASSWORD</span></button>
-        <button class="mi" data-act="prologue"><span>プロローグ</span><span class="en">PROLOGUE</span></button>
-        <button class="mi" data-act="back"><span>戻る</span><span class="en">BACK</span></button>
+        <button class="mi" data-act="continue" id="mi-continue" hidden><span data-en="CONTINUE">つづきから</span><span class="val" id="contval">MISSION 01</span></button>
+        <button class="mi" data-act="new"><span data-en="NEW GAME">はじめから</span><span class="en" id="newhint"></span></button>
+        <button class="mi" data-act="password"><span data-en="PASSWORD">パスワード</span></button>
+        <button class="mi" data-act="prologue"><span data-en="PROLOGUE">プロローグ</span></button>
+        <button class="mi" data-act="back"><span data-en="BACK">戻る</span></button>
       </div>
     </div>
-    <div class="t-foot"><span class="t-best" id="best">BEST <b>0</b></span><span class="t-copy"><span>©</span> 2026 <span>たぬ</span></span><span id="tfoot-r">MISSION 01 · AZURE COAST</span></div>
+    <div class="t-foot"><span class="t-best" id="best">BEST <b>0</b></span><span class="t-copy"><span>©</span> 2026 <span data-en="Tanu">たぬ</span></span><span id="tfoot-r">MISSION 01 · AZURE COAST</span></div>
   </section>
 
   <section id="controls" class="screen">
     <div class="scrim"></div>
     <div class="panel p-split">
       <h2 class="p-title">CONTROLS</h2>
-      <div class="p-sub">操作方法</div>
+      <div class="p-sub ja-only">操作方法</div>
       <div class="p-body">
         <div class="only-touch">
-          <h3 class="k-head">タッチ操作</h3>
+          <h3 class="k-head" data-en="Touch controls">タッチ操作</h3>
           <dl class="keys k-compact">
-            <div><dt>画面の左下をドラッグ</dt><dd><b>移動</b></dd></div>
-            <div><dt><span class="t-key fire">FIRE</span></dt><dd><b>ショット</b>　長押しでチャージ → ロックオンして発射</dd></div>
-            <div><dt><span class="t-key">BOMB</span></dt><dd><b>スマートボム</b>　もう一度押すと即起爆</dd></div>
-            <div><dt><span class="t-key">BOOST</span></dt><dd><b>ブースト</b></dd></div>
-            <div><dt><span class="t-key">BRAKE</span></dt><dd><b>ブレーキ</b></dd></div>
-            <div><dt><span class="t-key">ROLL◀</span><span class="t-key">▶ROLL</span> ×2</dt><dd><b>ローリング</b>　素早く2回押す。敵弾をはじく。押し続けると機体を傾けて鋭く旋回</dd></div>
-            <div><dt><span class="t-key">II</span></dt><dd><b>ポーズ</b></dd></div>
+            <div><dt data-en="Drag on the lower left">画面の左下をドラッグ</dt><dd><b data-en="Move">移動</b></dd></div>
+            <div><dt><span class="t-key fire">FIRE</span></dt><dd><b data-en="Shot">ショット</b>　<span data-en="Hold to charge → lock on and fire">長押しでチャージ → ロックオンして発射</span></dd></div>
+            <div><dt><span class="t-key">BOMB</span></dt><dd><b data-en="Smart bomb">スマートボム</b>　<span data-en="Press again to detonate">もう一度押すと即起爆</span></dd></div>
+            <div><dt><span class="t-key">BOOST</span></dt><dd><b data-en="Boost">ブースト</b></dd></div>
+            <div><dt><span class="t-key">BRAKE</span></dt><dd><b data-en="Brake">ブレーキ</b></dd></div>
+            <div><dt><span class="t-key">ROLL◀</span><span class="t-key">▶ROLL</span> ×2</dt><dd><b data-en="Roll">ローリング</b>　<span data-en="Double-tap to deflect enemy shots. Hold to bank into a sharp turn">素早く2回押す。敵弾をはじく。押し続けると機体を傾けて鋭く旋回</span></dd></div>
+            <div><dt><span class="t-key">II</span></dt><dd><b data-en="Pause">ポーズ</b></dd></div>
           </dl>
-          <h3 class="k-head">キーボード・マウス・ゲームパッド</h3>
+          <h3 class="k-head" data-en="Keyboard · Mouse · Gamepad">キーボード・マウス・ゲームパッド</h3>
         </div>
         <dl class="keys">
-          <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd><b>移動</b></dd></div>
-          <div><dt><kbd>J</kbd> / <kbd>Space</kbd> / <kbd>Z</kbd></dt><dd><b>ショット</b>　長押しでチャージ → ロックオンして発射</dd></div>
-          <div><dt><kbd>K</kbd> / <kbd>B</kbd> / <kbd>X</kbd></dt><dd><b>スマートボム</b>　もう一度押すと即起爆</dd></div>
-          <div><dt><kbd>L</kbd> / <kbd>Shift</kbd> / <kbd>C</kbd></dt><dd><b>ブースト</b></dd></div>
-          <div><dt><kbd>I</kbd> / <kbd>V</kbd></dt><dd><b>ブレーキ</b></dd></div>
-          <div><dt><kbd>Q</kbd> <kbd>E</kbd> ×2</dt><dd><b>ローリング</b>　素早く2回押す。敵弾をはじく。押し続けると機体を傾けて鋭く旋回</dd></div>
-          <div><dt><kbd>Esc</kbd> / <kbd>P</kbd></dt><dd><b>ポーズ</b></dd></div>
-          <div class="k-label"><dt>マウス</dt><dd>左クリック：ショット／右クリック：ボム</dd></div>
-          <div class="k-label"><dt>ゲームパッド</dt><dd>スティック：移動　A：ショット　B：ボム　R2：ブースト　L2：ブレーキ　L1/R1 ×2：ローリング</dd></div>
-          <div class="k-label no-touch"><dt>タッチ</dt><dd>画面左下をドラッグで移動、右下のボタンでショット・ボム・ブースト・ブレーキ・ローリング</dd></div>
+          <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd><b data-en="Move">移動</b></dd></div>
+          <div><dt><kbd>J</kbd> / <kbd>Space</kbd> / <kbd>Z</kbd></dt><dd><b data-en="Shot">ショット</b>　<span data-en="Hold to charge → lock on and fire">長押しでチャージ → ロックオンして発射</span></dd></div>
+          <div><dt><kbd>K</kbd> / <kbd>B</kbd> / <kbd>X</kbd></dt><dd><b data-en="Smart bomb">スマートボム</b>　<span data-en="Press again to detonate">もう一度押すと即起爆</span></dd></div>
+          <div><dt><kbd>L</kbd> / <kbd>Shift</kbd> / <kbd>C</kbd></dt><dd><b data-en="Boost">ブースト</b></dd></div>
+          <div><dt><kbd>I</kbd> / <kbd>V</kbd></dt><dd><b data-en="Brake">ブレーキ</b></dd></div>
+          <div><dt><kbd>Q</kbd> <kbd>E</kbd> ×2</dt><dd><b data-en="Roll">ローリング</b>　<span data-en="Double-tap to deflect enemy shots. Hold to bank into a sharp turn">素早く2回押す。敵弾をはじく。押し続けると機体を傾けて鋭く旋回</span></dd></div>
+          <div><dt><kbd>Esc</kbd> / <kbd>P</kbd></dt><dd><b data-en="Pause">ポーズ</b></dd></div>
+          <div class="k-label"><dt data-en="Mouse">マウス</dt><dd data-en="Left click: shot / Right click: bomb">左クリック：ショット／右クリック：ボム</dd></div>
+          <div class="k-label"><dt data-en="Gamepad">ゲームパッド</dt><dd data-en="Stick: move · A: shot · B: bomb · R2: boost · L2: brake · L1/R1 ×2: roll">スティック：移動　A：ショット　B：ボム　R2：ブースト　L2：ブレーキ　L1/R1 ×2：ローリング</dd></div>
+          <div class="k-label no-touch"><dt data-en="Touch">タッチ</dt><dd data-en="Drag on the lower left to move; the buttons on the lower right fire, bomb, boost, brake and roll">画面左下をドラッグで移動、右下のボタンでショット・ボム・ブースト・ブレーキ・ローリング</dd></div>
         </dl>
-        <p class="p-note">リングを通過するとシールド回復。ゴールドリングを3つ集めるとシールド最大値アップ。敵を撃墜して HITS を稼ごう。</p>
+        <p class="p-note" data-en="Fly through rings to restore your shield. Collect 3 gold rings to raise your maximum shield. Shoot down enemies to rack up HITS.">リングを通過するとシールド回復。ゴールドリングを3つ集めるとシールド最大値アップ。敵を撃墜して HITS を稼ごう。</p>
       </div>
-      <div class="p-actions"><button class="mi sel" data-act="back"><span>戻る</span><span class="en">BACK</span></button></div>
+      <div class="p-actions"><button class="mi sel" data-act="back"><span data-en="BACK">戻る</span></button></div>
     </div>
   </section>
 
@@ -492,15 +504,16 @@
     <div class="scrim"></div>
     <div class="panel">
       <h2 class="p-title">SETTINGS</h2>
-      <div class="p-sub">設定</div>
+      <div class="p-sub ja-only">設定</div>
       <div class="menu" style="width:100%;margin-top:0">
-        <label class="mi set-row" data-act="vol-master"><span>マスター音量</span><input type="range" id="s-master" min="0" max="100" step="5"></label>
-        <label class="mi set-row" data-act="vol-music"><span>BGM 音量</span><input type="range" id="s-music" min="0" max="100" step="5"></label>
-        <label class="mi set-row" data-act="vol-sfx"><span>効果音 音量</span><input type="range" id="s-sfx" min="0" max="100" step="5"></label>
-        <button class="mi" data-act="invert"><span>上下操作の反転</span><span class="val" id="s-invert">OFF</span></button>
-        <button class="mi" data-act="shake"><span>画面の揺れ</span><span class="val" id="s-shake">ON</span></button>
-        <button class="mi" data-act="quality"><span>画質</span><span class="val" id="s-quality">AUTO</span></button>
-        <button class="mi" data-act="back"><span>戻る</span><span class="en">BACK</span></button>
+        <label class="mi set-row" data-act="vol-master"><span data-en="MASTER VOLUME">マスター音量</span><input type="range" id="s-master" min="0" max="100" step="5"></label>
+        <label class="mi set-row" data-act="vol-music"><span data-en="MUSIC VOLUME">BGM 音量</span><input type="range" id="s-music" min="0" max="100" step="5"></label>
+        <label class="mi set-row" data-act="vol-sfx"><span data-en="SFX VOLUME">効果音 音量</span><input type="range" id="s-sfx" min="0" max="100" step="5"></label>
+        <button class="mi" data-act="invert"><span data-en="INVERT UP/DOWN">上下操作の反転</span><span class="val" id="s-invert">OFF</span></button>
+        <button class="mi" data-act="shake"><span data-en="SCREEN SHAKE">画面の揺れ</span><span class="val" id="s-shake">ON</span></button>
+        <button class="mi" data-act="quality"><span data-en="QUALITY">画質</span><span class="val" id="s-quality">AUTO</span></button>
+        <button class="mi" data-act="lang"><span data-en="LANGUAGE">言語</span><span class="val" id="s-lang">ENGLISH</span></button>
+        <button class="mi" data-act="back"><span data-en="BACK">戻る</span></button>
       </div>
     </div>
   </section>
@@ -509,13 +522,13 @@
     <div class="scrim"></div>
     <div class="panel">
       <h2 class="p-title">PAUSE</h2>
-      <div class="p-sub">一時停止中</div>
+      <div class="p-sub ja-only">一時停止中</div>
       <div class="menu" style="width:100%;margin-top:0">
-        <button class="mi" data-act="resume"><span>再開</span><span class="en">RESUME</span></button>
-        <button class="mi" data-act="retry"><span>チェックポイントからやり直す</span><span class="en">RETRY</span></button>
-        <button class="mi" data-act="controls"><span>操作方法</span><span class="en">CONTROLS</span></button>
-        <button class="mi" data-act="settings"><span>設定</span><span class="en">SETTINGS</span></button>
-        <button class="mi" data-act="quit"><span>タイトルへ戻る</span><span class="en">QUIT</span></button>
+        <button class="mi" data-act="resume"><span data-en="RESUME">再開</span></button>
+        <button class="mi" data-act="retry"><span data-en="RETRY FROM CHECKPOINT">チェックポイントからやり直す</span></button>
+        <button class="mi" data-act="controls"><span data-en="CONTROLS">操作方法</span></button>
+        <button class="mi" data-act="settings"><span data-en="SETTINGS">設定</span></button>
+        <button class="mi" data-act="quit"><span data-en="RETURN TO TITLE">タイトルへ戻る</span></button>
       </div>
     </div>
   </section>
@@ -524,10 +537,10 @@
     <div class="scrim"></div>
     <div class="panel">
       <h2 class="go-title">GAME OVER</h2>
-      <div class="p-sub" id="go-sub">ランサー隊、撃墜……</div>
+      <div class="p-sub" id="go-sub"></div>
       <div class="menu" style="width:100%">
-        <button class="mi" data-act="continue"><span>コンティニュー（スコアはリセット）</span><span class="en">CONTINUE</span></button>
-        <button class="mi" data-act="quit"><span>タイトルへ戻る</span><span class="en">QUIT</span></button>
+        <button class="mi" data-act="continue"><span data-en="CONTINUE (SCORE RESETS)">コンティニュー（スコアはリセット）</span></button>
+        <button class="mi" data-act="quit"><span data-en="RETURN TO TITLE">タイトルへ戻る</span></button>
       </div>
     </div>
   </section>
@@ -536,16 +549,16 @@
     <div class="scrim"></div>
     <div class="panel">
       <h2 class="p-title">MISSION COMPLETE</h2>
-      <div class="p-sub" id="ressub">惑星アクエリア 沿岸防衛線 突破</div>
+      <div class="p-sub" id="ressub"></div>
       <dl class="res-grid" id="resgrid"></dl>
       <div class="res-total"><span class="lbl">TOTAL SCORE</span><span class="num" id="restotal">0</span></div>
       <div class="rank"><div class="r" id="rank">S</div><div class="meta" id="rankmeta"></div></div>
       <div class="medal" id="medal"><i></i>MEDAL GET</div>
       <div class="menu" style="width:100%" id="resmenu">
-        <button class="mi" data-act="next" id="res-next"><span>次へ</span><span class="en">NEXT</span></button>
-        <button class="mi" data-act="again" id="res-again"><span>もう一度出撃</span><span class="en">RETRY</span></button>
-        <button class="mi" data-act="select" id="res-select"><span>ミッション選択へ</span><span class="en">SELECT</span></button>
-        <button class="mi" data-act="quit"><span>タイトルへ戻る</span><span class="en">TITLE</span></button>
+        <button class="mi" data-act="next" id="res-next"><span data-en="NEXT">次へ</span></button>
+        <button class="mi" data-act="again" id="res-again"><span data-en="FLY AGAIN">もう一度出撃</span></button>
+        <button class="mi" data-act="select" id="res-select"><span data-en="MISSION SELECT">ミッション選択へ</span></button>
+        <button class="mi" data-act="quit"><span data-en="RETURN TO TITLE">タイトルへ戻る</span></button>
       </div>
     </div>
   </section>
@@ -556,7 +569,7 @@
       <div class="brief-head">
         <div class="bh-small">BRIEFING · <span id="br-no">MISSION 01</span></div>
         <h2 class="bh-title" id="br-title">AZURE COAST</h2>
-        <div class="bh-place" id="br-place">惑星アクエリア</div>
+        <div class="bh-place" id="br-place"></div>
       </div>
       <div class="brief-map" id="br-map"></div>
       <div class="brief-side">
@@ -564,11 +577,11 @@
           <div class="r-face" id="br-face"></div>
           <div class="r-body"><div class="r-name" id="br-name"></div><div class="r-text" id="br-text"></div><div class="c-next">▼</div></div>
         </div>
-        <div class="brief-obj"><span class="lbl">OBJECTIVE · 作戦目標</span><span id="br-obj"></span></div>
+        <div class="brief-obj"><span class="lbl" data-en="OBJECTIVE">作戦目標</span><span id="br-obj"></span></div>
         <div class="brief-pass" id="br-pass"></div>
         <div class="menu brief-menu" id="br-menu" hidden>
-          <button class="mi" data-act="sortie"><span>出撃</span><span class="en">SORTIE</span></button>
-          <button class="mi" data-act="back"><span>タイトルへ戻る</span><span class="en">BACK</span></button>
+          <button class="mi" data-act="sortie"><span data-en="SORTIE">出撃</span></button>
+          <button class="mi" data-act="back"><span data-en="RETURN TO TITLE">タイトルへ戻る</span></button>
         </div>
       </div>
     </div>
@@ -597,7 +610,7 @@
       <div class="p-sub" id="tbc-sub"></div>
       <div class="brief-pass" id="tbc-pass"></div>
       <div class="menu" style="width:100%" id="tbc-menu">
-        <button class="mi" data-act="title"><span>タイトルへ</span><span class="en">TITLE</span></button>
+        <button class="mi" data-act="title"><span data-en="RETURN TO TITLE">タイトルへ</span></button>
       </div>
     </div>
   </section>
@@ -606,7 +619,7 @@
     <div class="scrim"></div>
     <div class="panel p-split" id="sel-panel">
       <h2 class="p-title">MISSION SELECT</h2>
-      <div class="p-sub">ミッション選択　クリアした面を選んで遊べます</div>
+      <div class="p-sub" data-en="Replay any mission you have cleared">ミッション選択　クリアした面を選んで遊べます</div>
       <div class="p-body"><div class="menu mission-list" id="sel-list" style="width:100%;margin-top:0"></div></div>
       <div class="p-actions" id="sel-actions"></div>
     </div>
@@ -615,7 +628,7 @@
   <section id="chars" class="screen">
     <div class="scrim"></div>
     <div class="chars">
-      <div class="chars-head"><h2 class="p-title">CHARACTERS</h2><div class="p-sub" style="margin-bottom:0">登場人物</div></div>
+      <div class="chars-head"><h2 class="p-title">CHARACTERS</h2><div class="p-sub ja-only" style="margin-bottom:0">登場人物</div></div>
       <div class="ch-list" id="ch-list"></div>
       <div class="ch-detail">
         <div class="ch-face" id="ch-face"></div>
@@ -628,7 +641,7 @@
           <div class="ch-line"><span class="lbl">VOICE</span><span id="ch-line"></span></div>
         </div>
       </div>
-      <div class="menu ch-actions" id="ch-menu"><button class="mi" data-act="back"><span>戻る</span><span class="en">BACK</span></button></div>
+      <div class="menu ch-actions" id="ch-menu"><button class="mi" data-act="back"><span data-en="BACK">戻る</span></button></div>
     </div>
   </section>
 
@@ -636,11 +649,11 @@
     <div class="scrim"></div>
     <div class="panel" style="width:min(460px, calc(100vw - 32px))">
       <h2 class="p-title">PASSWORD</h2>
-      <div class="p-sub">パスワードを入れると、その面の始めから続けられます</div>
+      <div class="p-sub" data-en="Enter a password to resume from the start of that mission">パスワードを入れると、その面の始めから続けられます</div>
       <div class="pw-slots" id="pw-slots"></div>
       <div class="pw-msg" id="pw-msg"></div>
       <div class="pw-grid" id="pw-grid"></div>
-      <div class="menu" style="width:100%" id="pw-menu"><button class="mi" data-act="back"><span>戻る</span><span class="en">BACK</span></button></div>
+      <div class="menu" style="width:100%" id="pw-menu"><button class="mi" data-act="back"><span data-en="BACK">戻る</span></button></div>
     </div>
   </section>
 

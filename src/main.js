@@ -17,6 +17,7 @@ import { initBoss, useBoss, BOSS } from './boss.js';
 import { updateFlybys, clearFlybys } from './flyby.js';
 import { initLevel, loadStageScript, startLevel, updateLevel } from './level.js';
 import { STAGES, MISSIONS, PROLOGUE } from './stages/index.js';
+import { tr } from './i18n.js';
 import { CAMP, freshCarry, progress, saveProgress, saveStoryPoint, recordClear, markSeen, encodePassword } from './campaign.js';
 import {
   initScreens, updateScreens, screenActive, closeScreens, openBriefing, openTalk, openStory, openTbc, openSelect, openChars, openPassword,
@@ -207,7 +208,7 @@ function wireEvents() {
       run.goldRings++; AudioSys.sfx('goldRing');
       if (run.goldRings >= 3) {
         run.goldRings = 0;
-        if (run.maxShield < 140) { run.maxShield = 140; run.shield = 140; tip('シールド最大値アップ！', 3); }
+        if (run.maxShield < 140) { run.maxShield = 140; run.shield = 140; tip({ ja: 'シールド最大値アップ！', en: 'MAX SHIELD UP!' }, 3); }
         else { run.lives++; AudioSys.sfx('extraLife'); tip('1UP！', 3); }
       }
     } else if (kind === 'check') {
@@ -222,9 +223,11 @@ function wireEvents() {
     if (kind === 'laser') {
       run.laser = Math.min(2, run.laser + 1);
       AudioSys.sfx('powerUp');
-      tip(run.laser === 2 ? 'ハイパーレーザー！' : 'ツインレーザー！', 2.5);
-      radio('rio', run.laser === 2 ? 'ハイパーレーザー装備完了。威力が上がったわ！' : 'ツインレーザーに換装完了。これで戦いやすくなるわ！', { prio: 1 });
-    } else if (kind === 'bomb') { run.bombs = Math.min(9, run.bombs + 1); AudioSys.sfx('item'); tip('スマートボム +1', 2); }
+      tip(run.laser === 2 ? { ja: 'ハイパーレーザー！', en: 'HYPER LASER!' } : { ja: 'ツインレーザー！', en: 'TWIN LASER!' }, 2.5);
+      radio('rio', run.laser === 2
+        ? { ja: 'ハイパーレーザー装備完了。威力が上がったわ！', en: 'Hyper laser online. That\'s a lot more firepower!' }
+        : { ja: 'ツインレーザーに換装完了。これで戦いやすくなるわ！', en: 'Twin laser installed. That should make things easier!' }, { prio: 1 });
+    } else if (kind === 'bomb') { run.bombs = Math.min(9, run.bombs + 1); AudioSys.sfx('item'); tip({ ja: 'スマートボム +1', en: 'SMART BOMB +1' }, 2); }
     else { run.shield = Math.min(run.maxShield, run.shield + 40); AudioSys.sfx('shieldUp'); }
   });
   on('dropItem', (kind, pos, s, u, v) => {
@@ -242,17 +245,17 @@ function wireEvents() {
   const once = (key, fn) => { const r = G.run; r.said ||= {}; if (r.said[key]) return; r.said[key] = true; fn(); };
   on('enemyKilled', () => {
     const h = G.run.hits;
-    if (h >= 50) once('h50', () => kotaOr('撃墜数50突破！　隊長すごいや！', 'rio', '撃墜数50突破。さすがね、隊長。'));
-    if (h >= 100) once('h100', () => radio('gantetsu', '100機撃墜か……腕を上げたな、隊長。'));
+    if (h >= 50) once('h50', () => kotaOr({ ja: '撃墜数50突破！　隊長すごいや！', en: '50 kills! Captain, you\'re amazing!' }, 'rio', { ja: '撃墜数50突破。さすがね、隊長。', en: '50 kills. Impressive, Captain.' }));
+    if (h >= 100) once('h100', () => radio('gantetsu', { ja: '100機撃墜か……腕を上げたな、隊長。', en: 'A hundred down... You\'ve gotten good, Captain.' }));
   });
-  on('combo', (kills) => { if (kills >= 3) once('combo', () => radio('gantetsu', '見事なまとめ撃ちだ。その調子で行け。')); });
-  on('deflect', () => once('deflect', () => radio('gantetsu', 'いいぞ、その要領だ！　弾は正面から受けるな。')));
+  on('combo', (kills) => { if (kills >= 3) once('combo', () => radio('gantetsu', { ja: '見事なまとめ撃ちだ。その調子で行け。', en: 'Clean multi-kill. Keep it up.' })); });
+  on('deflect', () => once('deflect', () => radio('gantetsu', { ja: 'いいぞ、その要領だ！　弾は正面から受けるな。', en: 'That\'s it! Never take fire head-on.' })));
   on('playerDamaged', () => {
     const r = G.run;
-    if (r.shield > 0 && r.shield < r.maxShield * 0.3) once('low', () => radio('rio', 'シールド残量低下！　リングを探して回復して！', { prio: 1 }));
+    if (r.shield > 0 && r.shield < r.maxShield * 0.3) once('low', () => radio('rio', { ja: 'シールド残量低下！　リングを探して回復して！', en: 'Shield is low! Find a ring to recharge!' }, { prio: 1 }));
   });
-  on('ring', (kind) => { if (kind === 'gold') once('gold', () => kotaOr('金色のリングだ！　3つ集めるといいことあるよ！', 'rio', '金色のリングね。3つ集めると、いいことがあるわ。')); });
-  on('bombUsed', () => once('bomb', () => kotaOr('ボムだー！　どっかーん！', 'gantetsu', 'ボムか。思い切りがいいな。')));
+  on('ring', (kind) => { if (kind === 'gold') once('gold', () => kotaOr({ ja: '金色のリングだ！　3つ集めるといいことあるよ！', en: 'A gold ring! Grab three for something good!' }, 'rio', { ja: '金色のリングね。3つ集めると、いいことがあるわ。', en: 'A gold ring. Collect three and something good happens.' })); });
+  on('bombUsed', () => once('bomb', () => kotaOr({ ja: 'ボムだー！　どっかーん！', en: 'Bomb! Ka-BOOM!' }, 'gantetsu', { ja: 'ボムか。思い切りがいいな。', en: 'A bomb. Decisive. Good.' })));
   // legendary spear fragment: one bit per mission, carried through the story (all six → the true ending)
   on('fragment', () => {
     const run = G.run;
@@ -262,7 +265,7 @@ function wireEvents() {
     P.found ||= {};
     if (!P.found[CUR.id]) { P.found[CUR.id] = true; saveProgress(); }
     AudioSys.sfx('extraLife');
-    tip('伝説の槍のかけらを手に入れた', 3.5);
+    tip({ ja: '伝説の槍のかけらを手に入れた', en: 'Found a fragment of the legendary spear' }, 3.5);
     CUR.onFragment?.();
   });
 
@@ -335,7 +338,7 @@ function refreshTitleInfo() {
   refreshTitle({
     best: P.best.azure || null,
     canSelect: MISSIONS.some(m => m.def && P.cleared[m.id]),
-    cont: st ? { label: `MISSION ${pad2(st.stage + 1)}${MISSIONS[st.stage]?.def ? '' : '（準備中）'}` } : null,
+    cont: st ? { label: MISSIONS[st.stage]?.def ? `MISSION ${pad2(st.stage + 1)}` : { ja: `MISSION ${pad2(st.stage + 1)}（準備中）`, en: `MISSION ${pad2(st.stage + 1)} (SOON)` } } : null,
     hasSave: !!st,
     footR: st ? `STORY · MISSION ${pad2(st.stage + 1)}` : 'MISSION 01 · AZURE COAST',
   });
@@ -467,7 +470,7 @@ function setupStage(d, intro) {
   } else if (d > 0) {
     banner('RESTART', d >= CUR.bossAt ? 'BOSS' : 'CHECKPOINT', '', 2);
   }
-  if (!intro && G.run.deaths > 0) after(1.2, () => radio('hou', '無理をするな、ランサー1。体勢を立て直せ！', { prio: 1 }));
+  if (!intro && G.run.deaths > 0) after(1.2, () => radio('hou', { ja: '無理をするな、ランサー1。体勢を立て直せ！', en: 'Don\'t push it, Lancer 1. Regroup!' }, { prio: 1 }));
 }
 
 function respawn(fromMenu) {
@@ -500,7 +503,9 @@ function gameOver() {
   G.state = 'gameover';
   AudioSys.playMusic('gameover', { fade: 0.3 });
   hudVisible(false);
-  setGameOverText(G.run.hits > 0 ? `撃墜数 ${G.run.hits}　スコア ${G.run.score.toLocaleString()}` : 'ランサー隊、撃墜……');
+  setGameOverText(G.run.hits > 0
+    ? { ja: `撃墜数 ${G.run.hits}　スコア ${G.run.score.toLocaleString()}`, en: `HITS ${G.run.hits}　SCORE ${G.run.score.toLocaleString()}` }
+    : { ja: 'ランサー隊、撃墜……', en: 'Lancer Squadron down...' });
   S.goT = 0; S.goShown = false;
 }
 
@@ -527,7 +532,7 @@ function startClear() {
   resetCharge();
   AudioSys.playMusic('clear', { fade: 0.6 });
   hudVisible(true);
-  after(1.2, () => banner('MISSION', 'COMPLETE', 'ミッション　コンプリート', 5, 'gold'));
+  after(1.2, () => banner('MISSION', 'COMPLETE', { ja: 'ミッション　コンプリート', en: '' }, 5, 'gold'));
   CUR.onClear?.(G.run);
   WING.list.forEach((w, i) => after(2.4 + i * 0.35, () => { if (!w.gone) { w.barrelRoll(); AudioSys.sfx('roll', { vol: 0.5, pan: i - 1 }); } }));
   setWingStance('front');
@@ -552,8 +557,8 @@ function finishRun() {
   const medal = run.hits >= R.medal;
   const mm = Math.floor(run.time / 60), ss = Math.floor(run.time % 60);
   const rows = [
-    { label: 'HITS 撃墜数', value: run.hits },
-    { label: 'SCORE スコア', value: run.score },
+    { label: { ja: '撃墜数', en: 'HITS' }, value: run.hits },
+    { label: { ja: 'スコア', en: 'SCORE' }, value: run.score },
     { label: 'HIT BONUS', value: hitBonus },
     { label: 'SHIELD BONUS', value: shieldBonus, note: `${Math.round(run.shield / run.maxShield * 100)}%` },
     { label: 'LIFE BONUS', value: lifeBonus, note: `×${run.lives}` },
@@ -570,9 +575,9 @@ function finishRun() {
     };
     CAMP.stage += 1;
     saveStoryPoint(CAMP.stage, CAMP.carry);
-    storyLine = `<br>ストーリー合計 <b>${CAMP.carry.score.toLocaleString()}</b>`;
+    storyLine = `<br>${tr({ ja: 'ストーリー合計', en: 'Story total' })} <b>${CAMP.carry.score.toLocaleString()}</b>`;
   }
-  const meta = `命中率 <b>${acc}%</b>　リング <b>${run.rings}</b>　タイム <b>${mm}:${String(ss).padStart(2, '0')}</b><br>${CUR.resultNote?.(run) ?? ''}${isBest ? '　<b>NEW RECORD!</b>' : ''}${storyLine}`;
+  const meta = `${tr({ ja: '命中率', en: 'Accuracy' })} <b>${acc}%</b>　${tr({ ja: 'リング', en: 'Rings' })} <b>${run.rings}</b>　${tr({ ja: 'タイム', en: 'Time' })} <b>${mm}:${String(ss).padStart(2, '0')}</b><br>${tr(CUR.resultNote?.(run)) ?? ''}${isBest ? '　<b>NEW RECORD!</b>' : ''}${storyLine}`;
   G.state = 'results';
   hudVisible(false);
   showResults({ rows, total, rank, medal, meta, sub: CUR.resultSub, mode: CAMP.mode });
