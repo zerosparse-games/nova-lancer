@@ -4,7 +4,7 @@
 
 ![The Lancer squadron flying in formation over a sunset sea](docs/screenshots/hero.jpg)
 
-**▶ Play in your browser: https://tanuu5.github.io/nova-lancer/**
+**▶ Play in your browser: https://nova-lancer.zerosparse.com/**
 
 Built with **Claude Code × Claude Opus 5.5 (MAX)** from a single request, in about 1 hour 40 minutes (token usage is listed under [About the making](#about-the-making)).
 
